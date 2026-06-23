@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WeMax Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --card-color: #1a1a1a;
+            --gold: #d4af37;
+            --gold-dark: #aa882c;
+            --text: #ffffff;
+            --text-sub: #aaaaaa;
+            --red: #ff3333;
+            --green: #22c55e;
+            --border: #2a2a2a;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            overflow-x: hidden;
+        }
+
+        #auth_screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+            background: radial-gradient(circle, #1a1a1a 0%, #0d0d0d 100%);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--gold);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            margin: 0 auto 10px auto;
+        }
+
+        .auth-card {
+            background-color: var(--card-color);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 25px;
+            width: 100%;
+            max-width: 360px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .auth-warning {
+            background-color: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: #000;
+            color: #fff;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .input-group input:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        #app_screen {
+            display: none;
+            max-width: 480px;
+            margin: 0 auto;
+            height: 100vh;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            height: calc(100vh - 65px);
+            overflow-y: auto;
+            padding: 15px;
+            box-sizing: border-box;
+            padding-bottom: 30px;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, #222 0%, #111 100%);
+            border: 1px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--gold);
+            margin: 10px 0;
+        }
+
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .grid-btn {
+            background-color: var(--card-color);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .grid-btn:active {
+            background-color: #222;
+            border-color: var(--gold);
+        }
+
+        .grid-btn .icon {
+            font-size: 20px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .plans-section-title {
+            border-right: 3px solid var(--gold);
+            padding-right: 10px;
+            margin: 20px 0 15px 0;
+            font-size: 18px;
+        }
+
+        .vip-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .vip-card {
+            background-color: #111;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vip-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background-color: var(--gold);
+        }
+
+        .vip-info-left {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .vip-badge {
+            background: linear-gradient(90deg, var(--gold-dark), #000);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+            width: fit-content;
+        }
+
+        .vip-price {
+            font-size: 14px;
+            color: var(--red);
+            font-weight: bold;
+        }
+
+        .vip-profit {
+            font-size: 14px;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            background-color: #0a0a0a;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 11px;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .nav-item .nav-icon {
+            font-size: 18px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .app-section {
+            display: none;
+        }
+
+        .app-section.active-section {
+            display: block;
+        }
+
+        .lock-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .lock-icon {
+            font-size: 50px;
+            color: var(--red);
+            margin-bottom: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background-color: var(--card-color);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 380px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--text-sub);
+        }
+
+        .warning-text {
+            color: var(--red);
+            font-size: 12px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .address-box {
+            background-color: #000;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            word-break: break-all;
+            border: 1px dashed var(--gold);
+            margin: 10px 0;
+            user-select: all;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .note-text {
+            color: var(--gold);
+            font-size: 12px;
+            margin-top: 8px;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .modal-btn {
+            background-color: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            width: 100%;
+            font-weight: bold;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth_screen">
+        <div class="logo-container">
+            <div class="logo-placeholder">W</div>
+            <h2 style="margin: 5px 0 0 0; color: var(--gold);">WeMax</h2>
+        </div>
+        <div class="auth-card">
+            <h3 style="margin-top: 0; text-align: center; margin-bottom: 15px;">تسجيل الدخول</h3>
+            <div class="auth-warning">⚠️ تنبيه: قم بإدخال بريدك الإلكتروني الصحيح</div>
+            <div class="input-group">
+                <label>الاسم الثلاثي الكامل</label>
+                <input type="text" id="fullname" placeholder="أدخل اسمك الثلاثي">
+            </div>
+            <div class="input-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="email" placeholder="example@mail.com">
+            </div>
+            <div class="input-group">
+                <label>كلمة السر</label>
+                <input type="password" id="password" placeholder="••••••••">
+            </div>
+            <button class="modal-btn" onclick="login()">دخول للمنصة</button>
+        </div>
+    </div>
+
+    <div id="app_screen">
+        <div class="main-container">
+            <div id="sec_home" class="app-section active-section">
+                <div class="balance-card">
+                    <div style="font-size: 14px; color: var(--text-sub);">الرصيد الحالي الخاص بك</div>
+                    <div class="balance-amount"><span id="user_balance">0.0</span> <span style="font-size: 18px; color: #fff;">USDT</span></div>
+                    <div style="font-size: 12px; color: var(--gold);">حساب استثماري نشط</div>
+                </div>
+                <div class="grid-buttons">
+                    <div class="grid-btn" onclick="openModal('deposit_modal')">
+                        <span class="icon">📥</span>الإيداع
+                    </div>
+                    <div class="grid-btn" onclick="openModal('withdraw_modal')">
+                        <span class="icon">📤</span>السحب
+                    </div>
+                    <div class="grid-btn" onclick="switchTab('tab_invite')">
+                        <span class="icon">🎁</span>المكافأة
+                    </div>
+                    <div class="grid-btn" onclick="openModal('meetings_modal')">
+                        <span class="icon">👥</span>اجتماعات الشركة
+                    </div>
+                </div>
+                <div class="plans-section-title">الباقات الاستثمارية المتاحة</div>
+                <div class="vip-list">
+                    <div class="vip-card">
+                        <div class="vip-info-left">
+                            <div class="vip-badge">VIP 1</div>
+                            <div class="vip-price">السعر: 60 دولار</div>
+                            <div class="vip-profit">الربح اليومي: 3 دولار</div>
+                        </div>
+                        <button class="buy-btn" onclick="buyVip(1, 60)">تفعيل</button>
+                    </div>
+                    <div class="vip-card">
+                        <div class="vip-info-left">
+                            <div class="vip-badge">VIP 2</div>
+                            <div class="vip-price">السعر: 120 دولار</div>
+                            <div class="vip-profit">الربح اليومي: 6 دولار</div>
+                        </div>
+                        <button class="buy-btn" onclick="buyVip(2, 120)">تفعيل</button>
+                    </div>
+                    <div class="vip-card">
+                        <div class="vip-info-left">
+                            <div class="vip-badge">VIP 3</div>
+                            <div class="vip-price">السعر: 240 دولار</div>
+                            <div class="vip-profit">الربح اليومي: 20 دولار</div>
+                        </div>
+                        <button class="buy-btn" onclick="buyVip(3, 240)">تفعيل</button>
+                    </div>
+                    <div class="vip-card">
+                        <div class="vip-info-left">
+                            <div class="vip-badge">VIP 4</div>
+                            <div class="vip-price">السعر: 480 دولار</div>
+                            <div class="vip-profit">الربح اليومي: 45 دولار</div>
+                        </div>
+                        <button class="buy-btn" onclick="buyVip(4, 480)">تفعيل</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec_tasks" class="app-section">
+                <h3 style="border-right: 3px solid var(--gold); padding-right: 10px;">المهام اليومية</h3>
+                <div id="tasks_locked" class="lock-container">
+                    <div class="lock-icon">🔒</div>
+                    <h4>القسم مقفل!</h4>
+                    <p style="color: var(--text-sub); font-size: 13px;">يرجى الاشتراك باحد الباقات لتفعيل هذه الصفحة!</p>
+                </div>
+                <div id="tasks_unlocked" style="display: none; padding: 10px; background-color: var(--card-color); border-radius: 12px; text-align: center;">
+                    <p style="color: var(--green); font-weight: bold;">✅ تم فتح المهام للباقة النشطة!</p>
+                    <button class="modal-btn" style="background-color: var(--green); color: #fff;">تنفيذ مهمة اليوم</button>
+                </div>
+            </div>
+
+            <div id="sec_invite" class="app-section">
+                <h3 style="border-right: 3px solid var(--gold); padding-right: 10px;">نظام المكافأة</h3>
+                <div id="invite_locked" class="lock-container">
+                    <div class="lock-icon">🔒</div>
+                    <h4>القسم مقفل!</h4>
+                    <p style="color: var(--text-sub); font-size: 13px;">يرجى الاشتراك باحد الباقات لتفعيل هذه الصفحة!</p>
+                </div>
+                <div id="invite_unlocked" style="display: none; background-color: var(--card-color); padding: 20px; border-radius: 12px; text-align: center; border: 1px solid var(--border);">
+                    <div style="font-size: 40px; margin-bottom: 10px;">🎁</div>
+                    <h4>نظام مكافآت الإحالة والترويج نشط</h4>
+                    <p style="color: var(--text-sub); font-size: 13px; line-height: 1.6;">شارك رابطك الخاص مع فريقك واكسب هدايا ومكافآت مالية مباشرة تضاف إلى محفظتك عند ترقية أي عضو لباقته.</p>
+                    <button class="modal-btn" onclick="alert('تم نسخ رابط إحالتك بنجاح!')">نسخ رابط الدعوة الخاص بك</button>
+                </div>
+            </div>
+
+            <div id="sec_me" class="app-section">
+                <h3 style="border-right: 3px solid var(--gold); padding-right: 10px;">الملف الشخصي</h3>
+                <div style="background-color: var(--card-color); padding: 15px; border-radius: 12px; display: flex; align-items: center; gap: 15px; border: 1px solid var(--border);">
+                    <div style="width: 50px; height: 50px; background-color: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;">👤</div>
+                    <div>
+                        <div id="profile_name" style="font-weight: bold; font-size: 16px; color: var(--gold);">الاسم الكامل</div>
+                        <div id="profile_email" style="font-size: 13px; color: var(--text-sub); margin-top: 2px;">user@wemax.com</div>
+                        <div id="profile_status" style="font-size: 11px; color: var(--red); margin-top: 4px;">الحالة: حساب غير مفعل</div>
+                    </div>
+                </div>
+                <button class="modal-btn" style="background-color: #222; color: #555; border: 1px dashed #444; margin-top: 20px; font-size: 11px;" onclick="openAdminPanel()">⚙️ لوحة التحكم السرية (للمدير فقط)</button>
+                <button class="modal-btn" style="background-color: var(--red); color: white; margin-top: 20px;" onclick="logout()">تسجيل الخروج</button>
+            </div>
+        </div>
+
+        <footer class="bottom-nav">
+            <div class="nav-item active" id="tab_home" onclick="switchTab('tab_home')">
+                <span class="nav-icon">🏠</span>الرئيسية
+            </div>
+            <div class="nav-item" id="tab_tasks" onclick="switchTab('tab_tasks')">
+                <span class="nav-icon">🎯</span>المهام
+            </div>
+            <div class="nav-item" id="tab_invite" onclick="switchTab('tab_invite')">
+                <span class="nav-icon">🎁</span>المكافأة
+            </div>
+            <div class="nav-item" id="tab_me" onclick="switchTab('tab_me')">
+                <span class="nav-icon">👤</span>أنا
+            </div>
+        </footer>
+    </div>
+
+    <div id="deposit_modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('deposit_modal')">&times;</span>
+            <h3 style="color: var(--gold); margin-top:0;">إيداع الأموال</h3>
+            <p style="font-size: 13px;">الرجاء تحويل المبلغ المطلوب لتفعيل الباقة لعنوان المحفظة أدناه:</p>
+            <div class="warning-text">⚠️ تحذير: يرجى التأكد التام من اختيار نفس الشبكة (USDT TRC20) لتفادي ضياع الأموال.</div>
+            <div class="address-box" id="wallet_addr">TUAbiNfLsWUPp6dyyTY3BteZdjKrMnD3gc</div>
+            <button class="modal-btn" style="background-color: #333; color: #fff; margin-bottom: 15px;" onclick="copyAddress('wallet_addr', 'عنوان الشركة')">نسخ عنوان المحفظة</button>
+            
+            <label style="font-size: 13px; display:block; margin-bottom: 5px;">أرسل إثبات التحويل (رقم المعاملة):</label>
+            <input type="text" id="proof_input" placeholder="أدخل رقم المعاملة" style="width:100%; padding:10px; box-sizing:border-box; border-radius:6px; background:#000; color:#fff; border:1px solid var(--border); margin-bottom: 10px;">
+            
+            <label style="font-size: 13px; display:block; margin-bottom: 5px;">اترك عنوان حسابك على تلغرام:</label>
+            <input type="text" id="telegram_input" placeholder="@your_username" style="width:100%; padding:10px; box-sizing:border-box; border-radius:6px; background:#000; color:#fff; border:1px solid var(--border); margin-bottom: 10px;">
+            
+            <button class="modal-btn" onclick="submitDeposit()">تأكيد وإرسال الإثبات</button>
+        </div>
+    </div>
+
+    <div id="withdraw_modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('withdraw_modal')">&times;</span>
+            <h3 style="color: var(--gold); margin-top:0;">سحب الأرباح</h3>
+            <p style="font-size: 13px; color: var(--text-sub);">الحد الأدنى لطلب السحب هو <span style="color:var(--red); font-weight:bold;">40 دولار</span>.</p>
+            <label style="font-size: 13px; display:block; margin-bottom: 5px;">أدخل عنوان محفظتك الشخصية (USDT TRC20):</label>
+            <input type="text" id="user_wallet_input" placeholder="T..." style="width:100%; padding:10px; box-sizing:border-box; border-radius:6px; background:#000; color:#fff; border:1px solid var(--border); margin-bottom: 10px;">
+            <label style="font-size: 13px; display:block; margin-bottom: 5px;">المبلغ المراد سحبه ($):</label>
+            <input type="number" id="withdraw_amount" placeholder="40" style="width:100%; padding:10px; box-sizing:border-box; border-radius:6px; background:#000; color:#fff; border:1px solid var(--border);">
+            <button class="modal-btn" onclick="submitWithdraw()">تقديم طلب السحب</button>
+        </div>
+    </div>
+
+    <div id="meetings_modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('meetings_modal')">&times;</span>
+            <h3 style="color: var(--gold); margin-top:0; text-align: center;">اجتماعات الشركة والتدريب</h3>
+            <p style="font-size: 13px; text-align: center; color: var(--text-sub);">اضغط بالأسفل لنسخ رابط تليجرام المباشر للانضمام للاجتماعات الدورية:</p>
+            <div class="address-box" id="meeting_link">https://t.me/WeMaxZa</div>
+            <button class="modal-btn" onclick="copyAddress('meeting_link', 'رابط الاجتماعات')">نسخ الرابط تلقائياً</button>
+            <div class="note-text">📌 ملاحظة: انسخ الرابط وابحثه في تلكرام للوصول المباشر إلى القناة الرسمية.</div>
+        </div>
+    </div>
+
+    <script>
+        let currentBalance = parseFloat(localStorage.getItem('wemax_balance')) || 0.0;
+        let isPremiumUser = localStorage.getItem('wemax_premium') === 'true'; 
+
+        function updateUI() {
+            document.getElementById('user_balance').innerText = currentBalance.toFixed(1);
+            const statusEl = document.getElementById('profile_status');
+            if(isPremiumUser) {
+                statusEl.innerText = "الحالة: حساب VIP نشط ✅";
+                statusEl.style.color = "var(--green)";
+                document.getElementById('tasks_locked').style.display = 'none';
+                document.getElementById('tasks_unlocked').style.display = 'block';
+                document.getElementById('invite_locked').style.display = 'none';
+                document.getElementById('invite_unlocked').style.display = 'block';
+            } else {
+                statusEl.innerText = "الحالة: حساب غير مفعل ❌";
+                statusEl.style.color = "var(--red)";
+                document.getElementById('tasks_locked').style.display = 'block';
+                document.getElementById('tasks_unlocked').style.display = 'none';
+                document.getElementById('invite_locked').style.display = 'block';
+                document.getElementById('invite_unlocked').style.display = 'none';
+            }
+        }
+
+        function login() {
+            const fullname = document.getElementById('fullname').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const pass = document.getElementById('password').value.trim();
+            if(fullname === "" || email === "" || pass === "") {
+                alert("يرجى ملء كافة الحقول!");
+                return;
+            }
+            document.getElementById('profile_name').innerText = fullname;
+            document.getElementById('profile_email').innerText = email;
+            document.getElementById('auth_screen').style.display = 'none';
+            document.getElementById('app_screen').style.display = 'block';
+            updateUI();
+        }
+
+        function logout() {
+            document.getElementById('app_screen').style.display = 'none';
+            document.getElementById('auth_screen').style.display = 'flex';
+        }
+
+        function openAdminPanel() {
+            const adminPass = prompt("الرجاء إدخال كلمة سر المشرف:");
+            if (adminPass === "lolopp_77A") {
+                const action = prompt("1-تعديل الرصيد | 2-تفعيل VIP | 3-تصفير الحساب");
+                if(action === "1") {
+                    const newBalance = parseFloat(prompt("أدخل الرصيد الجديد:"));
+                    if (!isNaN(newBalance)) { currentBalance = newBalance; localStorage.setItem('wemax_balance', currentBalance); updateUI(); }
+                } else if(action === "2") {
+                    isPremiumUser = true; localStorage.setItem('wemax_premium', 'true'); updateUI(); alert("✅ تم التفعيل");
+                } else if(action === "3") {
+                    currentBalance = 0.0; isPremiumUser = false; localStorage.setItem('wemax_balance', 0.0); localStorage.setItem('wemax_premium', 'false'); updateUI();
+                }
+            } else { alert("❌ كلمة سر خاطئة!"); }
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.app-section').forEach(sec => sec.classList.remove('active-section'));
+            if(tabId === 'tab_home') { document.getElementById('tab_home').classList.add('active'); document.getElementById('sec_home').classList.add('active-section'); }
+            else if(tabId === 'tab_tasks') { document.getElementById('tab_tasks').classList.add('active'); document.getElementById('sec_tasks').classList.add('active-section'); }
+            else if(tabId === 'tab_invite') { document.getElementById('tab_invite').classList.add('active'); document.getElementById('sec_invite').classList.add('active-section'); }
+            else if(tabId === 'tab_me') { document.getElementById('tab_me').classList.add('active'); document.getElementById('sec_me').classList.add('active-section'); }
+        }
+
+        function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function copyAddress(elementId, label) {
+            navigator.clipboard.writeText(document.getElementById(elementId).innerText);
+            alert("تم نسخ " + label + " بنجاح!");
+        }
+
+        function submitDeposit() {
+            const proof = document.getElementById('proof_input').value.trim();
+            const tele = document.getElementById('telegram_input').value.trim();
+            if(proof === "" || tele === "") { alert("يرجى كتابة رقم المعاملة وعنوان التلغرام!"); return; }
+            alert("تم إرسال الإثبات والتواصل معك عبر " + tele + " قريباً لتفعيل الحساب.");
+            closeModal('deposit_modal');
+        }
+
+        function submitWithdraw() {
+            const wallet = document.getElementById('user_wallet_input').value.trim();
+            const amount = parseFloat(document.getElementById('withdraw_amount').value);
+            if(wallet === "" || isNaN(amount) || amount < 40) { alert("بيانات غير صحيحة أو المبلغ أقل من 40$"); return; }
+            if(amount > currentBalance) { alert("الرصيد غير كافٍ!"); return; }
+            currentBalance -= amount; localStorage.setItem('wemax_balance', currentBalance); updateUI();
+            alert("تم تقديم طلب السحب بنجاح."); closeModal('withdraw_modal');
+        }
+
+        function buyVip(vipNum, price) { alert("يرجى الإيداع وتفعيل الباقة من خلال التواصل مع الإدارة عبر تليغرام."); }
+    </script>
+</body>
+</html>
